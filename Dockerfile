@@ -25,7 +25,14 @@ RUN pip3 install --upgrade pip && \
 
 RUN wget -O yellow_tripdata_2022-03.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2022-03.parquet
 
-RUN git clone https://x-access-token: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@github.com/SP-2025-CSE511-Data-Processing-at-Scale/Project-1-abhard44.git /cse511
+# Copy this repo's code (data_loader.py, interface.py, tester.py) into the image.
+# Build from the repo root:  docker build -t nyc-taxi-graph .
+# To fetch the code from GitHub instead, replace the COPY line with:
+#   RUN git clone https://github.com/Anshitaa/NYC-Taxi-Graph-ETL-Pipeline-Neo4j-Docker.git /cse511
+# For a private repo, pass a token at build time (never write it in this file):
+#   RUN --mount=type=secret,id=gh_token git clone https://x-access-token:$(cat /run/secrets/gh_token)@github.com/<owner>/<repo>.git /cse511
+#   docker build --secret id=gh_token,env=GH_TOKEN -t nyc-taxi-graph .
+COPY . /cse511
 
 RUN echo "dbms.security.auth_enabled=false" >> /etc/neo4j/neo4j.conf && \
     echo "dbms.default_listen_address=0.0.0.0" >> /etc/neo4j/neo4j.conf && \
